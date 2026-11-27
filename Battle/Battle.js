@@ -138,8 +138,8 @@ class Battle {
         
             onWinner: winner => {
                 window.isBattleActive = false;
-                utils.emitEvent("PlayerStateUpdated");
                 if (winner === "player") {
+                    window.playerState.coins += this.enemy.coinsReward || 20;
                     if (this.questBattle &&
                         window.playerState.storyFlags.STREET_QUEST_STARTED &&
                         !window.playerState.storyFlags.STREET_QUEST_CLAIMED) {
@@ -173,6 +173,7 @@ class Battle {
                 }
 
                 this.element.remove();
+                utils.emitEvent("PlayerStateUpdated");
                 this.onComplete(winner === "player"); 
             }
         })

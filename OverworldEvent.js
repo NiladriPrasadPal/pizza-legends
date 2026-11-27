@@ -56,12 +56,10 @@ class OverworldEvent {
     }
 
     changeMap(resolve) {
-        const sceneTransition = new SceneTransition();
-        const hud = this.map.overworld.hud;
+        window.isTransitionActive = true;
+        utils.emitEvent("PlayerStateUpdated");
 
-        if (hud && hud.questElement) {
-            hud.questElement.classList.add("fade-out");
-        }
+        const sceneTransition = new SceneTransition();
 
         setTimeout(() => {
             sceneTransition.init(document.querySelector(".game-container"), () => {
@@ -73,12 +71,11 @@ class OverworldEvent {
                         direction: this.event.direction,
                     }
                 );
-                if (hud && hud.questElement) {
-                    hud.questElement.classList.remove("fade-out");
-                }
+                window.isTransitionActive = false;
+                utils.emitEvent("PlayerStateUpdated");
             
                 resolve();
-                sceneTransition.fadeOut();    
+                sceneTransition.fadeOut();
             });
         }, 600);
     }

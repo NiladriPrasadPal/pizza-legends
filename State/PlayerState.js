@@ -29,6 +29,7 @@ class PlayerState {
             //     status: null,
             // }
         }
+        this.coins = 100;
         this.lineup = ["p1"];
         this.items = [
             { actionId: "item_recoverHp", instanceId: "item1" },

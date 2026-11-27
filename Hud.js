@@ -10,6 +10,8 @@ class Hud {
         })
 
         this.updateQuestTracker();
+        this.updateCoinCounter();
+        this.updateHudVisibility();
     }
 
     createElement() {
@@ -37,6 +39,24 @@ class Hud {
         this.update();
     }
 
+    createCoinCounter(container) {
+        this.coinElement = document.createElement("div");
+        this.coinElement.classList.add("CoinCounter");
+
+        container.appendChild(this.coinElement);
+
+        this.updateCoinCounter();
+    }
+
+    updateCoinCounter() {
+        if (!this.coinElement) return;
+
+        this.coinElement.innerHTML = `
+            <span class="CoinCounter_icon">$</span>
+            <span>Coins: ${window.playerState.coins}</span>
+        `;
+    }
+
     createQuestTracker(container) {
         this.questElement = document.createElement("div");
         this.questElement.classList.add("QuestTracker");
@@ -47,10 +67,6 @@ class Hud {
 
     updateQuestTracker() {
         if (!this.questElement) return;
-        if (window.isBattleActive) {
-            this.questElement.style.display = "none";
-            return;
-        }
 
         const flags = window.playerState.storyFlags;
 
@@ -100,11 +116,28 @@ class Hud {
         `;
     }
 
+    updateHudVisibility() {
+        const shouldHide = window.isBattleActive || window.isTransitionActive;
+
+        if (this.element) {
+            this.element.classList.toggle("hud-hidden", shouldHide);
+        }
+
+        if (this.questElement) {
+            this.questElement.classList.toggle("hud-hidden", shouldHide);
+        }
+
+        if (this.coinElement) {
+            this.coinElement.classList.toggle("hud-hidden", shouldHide);
+        }
+    }
+
     init(container) {
         this.createElement();
         container.appendChild(this.element);
 
         this.createQuestTracker(container);
+        this.createCoinCounter(container);
 
         document.addEventListener("PlayerStateUpdated", () => {
             this.update();
