@@ -470,16 +470,11 @@ window.OverworldMaps = {
                 src: "/images/characters/people/npc8.png",
                 talking: [
                     {
-                        required: ["streetBattle"],
                         events: [
-                            { type: "textMessage", text: "You are quite capable.", faceHero: "streetNpcC" },
-                        ]
-                    },
-                    {
-                        events: [
-                            { type: "textMessage", text: "You should have just stayed home!", faceHero: "streetNpcC" },
-                            { type: "battle", enemyId: "streetBattle", questBattle: true },
-                            { type: "addStoryFlag", flag: "streetBattle" },
+                            { type: "textMessage", text: "Bahaha! Ready for another battle?", faceHero: "streetNpcC" },
+                            {
+                                type: "battle", enemyId: "streetBattle", questBattle: true
+                            },
                         ]
                     },
                 ]
