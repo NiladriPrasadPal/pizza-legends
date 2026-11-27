@@ -634,7 +634,8 @@ window.OverworldMaps = {
                 talking: [
                     {
                         events: [
-                            { type: "textMessage", text: "All of the chef rivalries have been good for business.", faceHero: "shopNpcA" },
+                            { type: "textMessage", text: "Welcome! Looking for something delicious?", faceHero: "shopNpcA" },
+                            { type: "shopMenu" }
                         ]
                     }
                 ]

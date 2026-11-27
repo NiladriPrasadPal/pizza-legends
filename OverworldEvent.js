@@ -143,6 +143,16 @@ class OverworldEvent {
         menu.init(document.querySelector(".game-container"))
     }
 
+    shopMenu(resolve) {
+        const menu = new ShopMenu({
+            onComplete: () => {
+                resolve();
+            }
+        });
+
+        menu.init(document.querySelector(".game-container"));
+    }
+
     init() {
         return new Promise(resolve => {
             this[this.event.type](resolve)

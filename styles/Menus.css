@@ -25,3 +25,14 @@
     text-align: center;
     border-bottom: 1px solid #A48465;
 }
+
+.ShopMenu {
+    min-height: 100px;
+}
+
+.ShopMenu .ShopBalance {
+    text-align: center;
+    font-size: 8px;
+    padding: 5px;
+    border-bottom: 1px solid var(--menu-border-color);
+}
