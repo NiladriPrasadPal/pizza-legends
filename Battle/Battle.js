@@ -173,8 +173,7 @@ class Battle {
                 }
 
                 this.element.remove();
-                utils.emitEvent("PlayerStateUpdated");
-                this.onComplete(winner === "player"); 
+                this.onComplete(winner === "player");
             }
         })
         this.turnCycle.init();
